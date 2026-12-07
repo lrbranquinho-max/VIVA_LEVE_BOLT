@@ -1,5 +1,8 @@
 export function paused() {
-  return process.env.MAINTENANCE_MODE === 'true';
+  // O middleware Edge pode não receber o .env.production em tempo de execução.
+  // Só liberar vendas em builds de produção com desativação explícita.
+  return process.env.MAINTENANCE_MODE === 'true' ||
+    (process.env.NODE_ENV === 'production' && process.env.MAINTENANCE_MODE !== 'false');
 }
 
 export function unavailable() {

@@ -24,6 +24,7 @@ const withPWA = require('@ducanh2912/next-pwa').default({
 });
 
 const nextConfig = {
+  env: { MAINTENANCE_MODE: process.env.MAINTENANCE_MODE ?? (process.env.NODE_ENV === 'production' ? 'true' : 'false') },
   images: {
     remotePatterns: [
       {
