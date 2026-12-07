@@ -1,3 +1,4 @@
+import { paused, unavailable } from '@/lib/maintenance';
 import { NextRequest } from 'next/server';
 import MercadoPagoConfig,{Preference} from 'mercadopago';
 import { premiumFailure, PremiumError, premiumResponse, premiumUser } from '@/lib/premium/server';
@@ -10,6 +11,7 @@ function publicUrl(site?:string|null){
   return url.toString().replace(/\/$/,'');
 }
 export async function POST(request:NextRequest){
+  if (paused()) return unavailable();
   try{
     const {supabase,user}=await premiumUser(request);
     const company=await getCompanySettingsServer();

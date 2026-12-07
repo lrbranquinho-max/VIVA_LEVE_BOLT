@@ -1,3 +1,4 @@
+import { paused, unavailable } from '@/lib/maintenance';
 import { NextRequest, NextResponse } from 'next/server';
 import { criarSupabaseAdmin } from '../../../../lib/supabaseAdmin';
 
@@ -33,6 +34,7 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  if (paused()) return unavailable();
   try {
     const bearer = request.headers.get('authorization')?.replace(/^Bearer\s+/i, '').trim();
     if (!bearer) return noStore({ error: 'Sessão inválida.' }, 401);

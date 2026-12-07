@@ -1,0 +1,23 @@
+# Recuperação de Viva Leve
+
+Referência de 07/12/2026 — tag `vivaleve-pre-hibernacao-2026-12-07`. Ver também [estrutura real](schema-20261207/README.md). O snapshot é documental e omite e-mails. Não executar a cadeia de migrations às cegas. Comparar versões, objetos e políticas com a instância de destino primeiro.
+
+## Infraestrutura e retomada
+
+Next.js, Capacitor/PWA, Supabase Auth, PostgreSQL, Storage e Edge Functions, Vercel e domínio próprio. O projeto também serve ao Marketing Manager. A tag parte da evolução de cadastro de empresa (a4ffb72), diferente da main auditada (9e3282f). Não promover alterações não relacionadas. O histórico remoto inclui migrations de marketing. Os fontes publicados de meta-conversions e dispatch-notifications ainda utilizam site e contato fixos, enquanto a branch de desenvolvimento usa o cadastro. Preservar ambas as versões. Não publicar em lote.
+
+Usar npm ci, npm test e npm run build. Restaurar em preview com pagamentos de teste. Verificar o catálogo, autenticação, estoque, kit, frete, pedidos, crédito, Cielo, Mercado Pago, webhook assinado, estornos, fiscal, Meta com consentimento e PWA. Reconciliar obrigações anteriores antes de aceitar inatividade do banco. A pausa natural interrompe cron e webhooks dependentes do banco. Conferir cinco tarefas agendadas e não desligar processos compartilhados.
+
+## Controle comercial
+
+Aplicar exclusivamente a migration 20261207124336 em transação após validar os três alvos. O padrão é inativo. Para suspender, configurar MAINTENANCE_MODE=true no servidor Vercel e publicar a versão testada. Coordenar no corte a execução como postgres de `update private.pausa_comercial set ativa=true where singleton returning ativa;`. Validar a página no domínio, APIs 503 e bloqueio de inserções diretas. Webhooks, liberação de crédito e APIs administrativas continuam acessíveis com a segurança existente. Links de pagamento emitidos anteriormente exigem conciliação no provedor.
+
+Para retomar, recuperar o banco e testar o ambiente antes de liberar vendas. Alterar o mesmo registro para ativa=false e publicar MAINTENANCE_MODE=false na Vercel. Conferir domínio, DNS, certificado, cache do PWA e uma venda controlada de ponta a ponta. Para recuar, reativar os dois controles. Não apagar pedidos.
+
+## Recuperação segura
+
+1. Se estiver pausado, abrir Supabase Dashboard, selecionar o projeto original e usar Restore. Verificar o prazo exibido no painel imediatamente. No Free a janela normal é de 90 dias após pausa. Depois pode ser necessário recuperar em outra instância e atualizar endpoints. Para voltar ao Pro, consultar Billing → Change subscription plan, conferir compute e adicionais e obter autorização de custo. O preço total depende da organização compartilhada.
+2. Cópias privadas na estação do responsável, pasta cofre na raiz do trabalho de preservação de 07/12/2026, fora do Git. Preservar o perfil Windows original. Conferir os SHA-256 dos manifestos antes de usar o script crypto.ps1 e a função Unseal em PowerShell 7. AES-256-GCM com chave protegida por DPAPI CurrentUser. Antes de migrar de máquina, recriptografar sob chave portátil custodiada separadamente e validar uma segunda cópia. Não publicar os arquivos nem imprimir dados.
+3. Usar o bundle Git para clone de emergência em diretório novo. Para o dump custom, pg_restore 18 --list, revisar em instância isolada Supabase compatível com PG17, sem tráfego externo. Selecionar objetos via lista de restauração, preparar extensões e roles, restaurar pre-data, dados e post-data. Compatibilizar Auth com a versão de destino. Não sobrescrever schemas geridos, não reexecutar filas, não habilitar cron antes da reconciliação. Revalidar chaves, sequências, RLS e contagens. O ensaio em memória verificou linhas em tabelas auxiliares, não a pilha inteira. Logs transitórios de cron e respostas pg_net não integram a cópia.
+4. Usar o ZIP criptografado de Storage. O índice interno mapeia cada N.bin, começando em 1, para bucket, caminho, tamanho e SHA-256. Recriar os buckets com as políticas registradas e importar pela API Storage sem sobrescrever objetos. Conferir hashes e permissões. Não basta restaurar storage.objects. O ZIP Edge guarda os fontes implantados.
+5. Usar .env.example como inventário inicial. Recuperar segredos dos cofres autorizados dos provedores, Vercel e Supabase. O inventário de secrets não contém os valores. Vault depende da chave da instalação original. Reprovisionar segredos indisponíveis com o titular, sem compartilhar chaves pelo Git. Validar callbacks e testar em preview antes de promover. Consultar a fatura vigente antes de autorizar qualquer custo.

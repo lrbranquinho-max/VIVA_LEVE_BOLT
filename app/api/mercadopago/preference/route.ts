@@ -1,3 +1,4 @@
+import { paused, unavailable } from '@/lib/maintenance';
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import MercadoPagoConfig, { Preference } from 'mercadopago';
@@ -180,6 +181,7 @@ function enderecoMercadoPago(endereco?: string) {
 }
 
 export async function POST(request: NextRequest) {
+  if (paused()) return unavailable();
   try {
     const accessToken = process.env.MERCADOPAGO_ACCESS_TOKEN;
     const company = await getCompanySettingsServer();
