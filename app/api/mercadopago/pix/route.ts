@@ -1,3 +1,4 @@
+import { paused, unavailable } from '@/lib/maintenance';
 import { NextRequest, NextResponse } from 'next/server';
 import MercadoPagoConfig, { Payment } from 'mercadopago';
 import { criarSupabaseAdmin } from '../../../../lib/supabaseAdmin';
@@ -36,6 +37,7 @@ function siteUrlPublica() {
 }
 
 export async function POST(request: NextRequest) {
+  if (paused()) return unavailable();
   try {
     const accessToken = process.env.MERCADOPAGO_ACCESS_TOKEN;
     const authorization = request.headers.get('authorization');

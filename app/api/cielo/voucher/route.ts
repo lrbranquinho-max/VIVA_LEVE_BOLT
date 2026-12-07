@@ -1,3 +1,4 @@
+import { paused, unavailable } from '@/lib/maintenance';
 import { NextRequest, NextResponse } from 'next/server';
 import { criarSupabaseAdmin } from '../../../../lib/supabaseAdmin';
 import { meioPagamentoEstaAtivo } from '../../../../lib/paymentConfig';
@@ -86,6 +87,7 @@ function respostaJson(body: Record<string, unknown>, status = 200) {
 }
 
 export async function POST(request: NextRequest) {
+  if (paused()) return unavailable();
   let pedidoId = '';
   try {
     const token = request.headers.get('authorization')?.replace(/^Bearer\s+/i, '').trim();

@@ -1,9 +1,11 @@
+import { paused, unavailable } from '@/lib/maintenance';
 import { NextRequest, NextResponse } from 'next/server';
 import { autenticarUsuarioApi } from '../../../../lib/apiAuth';
 
 export const runtime = 'nodejs';
 
 export async function POST(request: NextRequest) {
+  if (paused()) return unavailable();
   try {
     const { supabase, user } = await autenticarUsuarioApi(request);
     const { pedidoId, chave } = await request.json() as { pedidoId?: string | number; chave?: string };
