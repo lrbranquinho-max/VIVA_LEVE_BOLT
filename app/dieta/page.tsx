@@ -352,7 +352,7 @@ export default function Dieta() {
       try {
         const { data: { user } } = await supabase.auth.getUser();
         if (!user) {
-          router.push('/login');
+          router.replace('/login?next=/dieta');
           return;
         }
 

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { paused } from '@/lib/maintenance';
 import { useRouter } from 'next/navigation';
 import { supabase } from '../../../supabase';
 import Logo from '../../../components/Logo';
@@ -156,7 +157,7 @@ export default function PlanoNutriPage() {
     try {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) {
-        router.replace('/login');
+        router.replace('/login?next=/dieta/plano-nutri');
         return;
       }
       setClienteId(user.id);
@@ -400,9 +401,9 @@ export default function PlanoNutriPage() {
               <p className="text-xs font-black uppercase text-gray-400">{new Date(`${plano.data_plano}T12:00:00`).toLocaleDateString('pt-BR')}</p>
               <h2 className="mt-1 text-xl font-black text-gray-900">{plano.objetivo_estabelecido}</h2>
               <p className="mt-1 text-sm font-bold text-viva-roxo">{Number(plano.kcal_diaria_meta).toLocaleString('pt-BR')} kcal/dia</p>
-              <button onClick={enviarParaCarrinho} className="mt-4 w-full rounded-xl bg-viva-verde py-3 text-sm font-black text-viva-roxo shadow-sm">
+              {!paused() && <button onClick={enviarParaCarrinho} className="mt-4 w-full rounded-xl bg-viva-verde py-3 text-sm font-black text-viva-roxo shadow-sm">
                 Enviar itens da Viva Leve para o Carrinho
-              </button>
+              </button>}
             </section>
 
             <section className="space-y-3">

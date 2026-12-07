@@ -214,7 +214,7 @@ export default function MeuTreinoPage() {
     try {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) {
-        router.push('/login');
+        router.replace('/login?next=/meu-treino');
         return;
       }
 
