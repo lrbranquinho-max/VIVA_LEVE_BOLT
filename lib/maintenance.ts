@@ -1,3 +1,5 @@
+import { atlas } from './atlas';
+
 export function paused() {
   // O middleware Edge pode não receber o .env.production em tempo de execução.
   // Só liberar vendas em builds de produção com desativação explícita.
@@ -23,7 +25,8 @@ svg{width:min(245px,100%)}h1{font-size:clamp(1.85rem,5vw,2.7rem);line-height:1.1
 p{max-width:30em;margin:16px auto}strong{display:block;color:#047857;margin-top:32px}strong:before{content:"";display:block;width:46px;height:4px;border-radius:5px;background:#baf328;margin:0 auto 20px}
 nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 nav a{flex:1 1 155px;padding:13px 16px;border-radius:16px;font-weight:750;text-decoration:none;color:white;background:#4c1d95}
-nav a:last-child{background:#baf328;color:#391571}
+nav a:nth-child(2){background:#baf328;color:#391571}
+nav a:last-child{flex-basis:100%;background:#047857}
 nav a:focus-visible{outline:3px solid #047857;outline-offset:4px}
 </style></head><body><main>
 <svg viewBox="0 0 400 130" role="img" aria-label="Viva Leve">
@@ -35,5 +38,9 @@ nav a:focus-visible{outline:3px solid #047857;outline-offset:4px}
 <p>Os pedidos e pagamentos estão temporariamente suspensos.</p>
 <p>Agradecemos a todos os clientes que fizeram parte da nossa trajetória e esperamos estar de volta em breve.</p>
 <strong>Dieta e Treino continuam gratuitos.</strong>
-<nav aria-label="Recursos gratuitos"><a href="/dieta">Minha dieta</a><a href="/meu-treino">Meu treino</a></nav>
+<nav aria-label="Recursos gratuitos">
+  <a href="/dieta">Minha dieta</a>
+  <a href="/meu-treino">Meu treino</a>
+  <a href="${atlas.href}" rel="noreferrer">${atlas.label}</a>
+</nav>
 <p>Equipe Viva Leve</p></main></body></html>`;

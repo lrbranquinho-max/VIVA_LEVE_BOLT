@@ -1,12 +1,14 @@
 import Link from 'next/link';
+import { atlas } from '../lib/atlas';
 
-type BottomNavItem = 'loja' | 'pedidos' | 'dieta' | 'treino' | 'perfil';
+type BottomNavItem = 'loja' | 'pedidos' | 'dieta' | 'treino' | 'atlas' | 'perfil';
 
 const ITEMS: Array<{ id: BottomNavItem; href: string; label: string; icon: string }> = [
   { id: 'loja', href: '/', label: 'Loja', icon: '/nav-icons/loja.png' },
   { id: 'pedidos', href: '/pedidos', label: 'Pedidos', icon: '/nav-icons/pedidos.png' },
   { id: 'dieta', href: '/dieta', label: 'Dieta', icon: '/nav-icons/dieta.png' },
   { id: 'treino', href: '/meu-treino', label: 'Treino', icon: '/nav-icons/treino.png' },
+  { id: 'atlas', ...atlas, label: 'Atlas' },
   { id: 'perfil', href: '/perfil', label: 'Perfil', icon: '/nav-icons/perfil.png' },
 ];
 
@@ -34,7 +36,7 @@ export default function BottomNav({ active }: { active: BottomNavItem }) {
         }
 
         return (
-          <Link key={item.id} href={item.href} className={className}>
+          <Link key={item.id} href={item.href} className={className} aria-label={item.id === 'atlas' ? atlas.label : undefined}>
             {content}
           </Link>
         );

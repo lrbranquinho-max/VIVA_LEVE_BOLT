@@ -9,7 +9,11 @@ function load(file) {
     compilerOptions:{module:ts.ModuleKind.CommonJS, target:ts.ScriptTarget.ES2020}
   }).outputText;
   const result = {};
-  new Function('exports','require',js)(result, name => name === './lib/maintenance' ? load('lib/maintenance.ts') : require(name));
+  new Function('exports','require',js)(result, name => {
+    if (name === './lib/maintenance') return load('lib/maintenance.ts');
+    if (name === './atlas') return load('lib/atlas.ts');
+    return require(name);
+  });
   return result;
 }
 test('Pausa somente comercial preserva planos, login, histórico e webhook',async () => {
@@ -22,6 +26,7 @@ test('Pausa somente comercial preserva planos, login, histórico e webhook',asyn
       const html=await request(path).text();
       assert.match(html,/href="\/dieta"/);
       assert.match(html,/href="\/meu-treino"/);
+      assert.ok(html.includes('href="https://atlas-humano-3d-one.vercel.app/" rel="noreferrer">Atlas do Corpo Humano</a>'));
     }
     for(const path of ['/dieta','/dieta/plano-nutri','/meu-treino','/login?next=/meu-treino','/perfil','/pedidos','/api/premium/me','/nav-icons/treino.png','/sw.js'])
       assert.equal(request(path).headers.get('x-middleware-next'),'1',path);

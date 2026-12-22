@@ -7,6 +7,7 @@ import AppDownloadPrompt from './AppDownloadPrompt';
 import Logo from './Logo';
 import { supabase } from '../supabase';
 import NotificationCenter from './NotificationCenter';
+import { atlas } from '../lib/atlas';
 
 interface CanalLoja {
   nome_rede: string;
@@ -18,6 +19,7 @@ const MENU_LINKS = [
   { href: '/pedidos', label: 'Pedidos', icon: '/nav-icons/pedidos.png' },
   { href: '/dieta', label: 'Dieta', icon: '/nav-icons/dieta.png' },
   { href: '/meu-treino', label: 'Treino', icon: '/nav-icons/treino.png' },
+  atlas,
   { href: '/perfil', label: 'Perfil', icon: '/nav-icons/perfil.png' },
 ];
 
